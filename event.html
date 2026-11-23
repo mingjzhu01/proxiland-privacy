@@ -236,7 +236,7 @@
       let html = '';
       html += isEnded
         ? '<div class="live-pill ended-pill">This event has ended</div>'
-        : '<div class="live-pill"><span class="live-dot"></span>Live invitation</div>';
+        : '<div class="live-pill"><span class="live-dot"></span>You’re invited</div>';
       html += '<h1>' + escapeHtml(event.name || 'Event') + '</h1>';
       if (event.organizer_name) html += '<p class="organizer">Hosted by ' + escapeHtml(event.organizer_name) + '</p>';
 
@@ -266,19 +266,15 @@
       }
 
       if (!isEnded) {
-        html += '<a class="cta" id="open-app" href="' + deepLink + '">Open in Proxiland</a>';
+        // One button (Ming, 23 Nov — mockup N1, screen 1): opens the app, or the App Store with
+        // the invite kept for after the download.
+        html += '<a class="cta" id="open-app" href="' + deepLink + '">Join with Proxiland</a>';
         if (code) {
           html += '<div class="code-box">';
           html += '<p class="detail-label">Event code</p>';
           html += '<p class="code">' + escapeHtml(code) + '</p>';
-          html += '<p class="hint">Or open Proxiland → Events → Join and enter this code.</p>';
           html += '</div>';
         }
-        html += '<div class="fallback">';
-        html += '<p><strong>Don’t have Proxiland yet?</strong></p>';
-        html += '<p>Get it free on the App Store and sign in, then come back here and tap “Open in Proxiland”' + (code ? ', or enter the event code' : '') + '.</p>';
-        html += '<a class="cta secondary" href="https://apps.apple.com/app/id6792620813">Get Proxiland on the App Store</a>';
-        html += '</div>';
       }
 
       html += '<div class="about">';
@@ -288,12 +284,17 @@
 
       render(html);
 
-      // No app yet? Tapping "Open in Proxiland" goes to the App Store instead (Ming, 19 Nov). Try
-      // the app; if the page is still on screen a moment later, the app isn't installed.
+      // No app yet? Tapping the button goes to the App Store instead (Ming, 19 Nov). Try the app;
+      // if the page is still on screen a moment later, the app isn't installed. First the invite
+      // is left with the server (Ming, 23 Nov): the app, once downloaded, picks it up on its first
+      // open and takes them to this event after sign-up (Proxiland: lib/deferredInvite.ts).
       const openBtn = document.getElementById('open-app');
       if (openBtn) {
         openBtn.addEventListener('click', function (e) {
           e.preventDefault();
+          // Not awaited: opening the app must stay part of the tap. keepalive finishes the save
+          // even as the page hands over, and the App Store only comes 1.5 seconds later.
+          rememberInvite(token, code);
           let left = false;
           const onHide = function () { if (document.visibilityState === 'hidden') left = true; };
           document.addEventListener('visibilitychange', onHide);
@@ -305,6 +306,29 @@
           window.location.href = deepLink;
         });
       }
+    }
+
+    // Screen size, pixel density and time zone: tells apart phones on one wifi. Keep in step with
+    // deviceKey() in the app (Proxiland: lib/deferredInvite.ts).
+    function deviceKey() {
+      const w = Math.round(Math.min(screen.width, screen.height));
+      const h = Math.round(Math.max(screen.width, screen.height));
+      let tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      return w + 'x' + h + '@' + (window.devicePixelRatio || 1) + '|' + tz;
+    }
+
+    function rememberInvite(token, code) {
+      fetch(SUPABASE_URL + '/functions/v1/deferred-invite', {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({ action: 'save', token: token, code: code, device: deviceKey() }),
+      }).catch(function () {});
     }
 
     main();
