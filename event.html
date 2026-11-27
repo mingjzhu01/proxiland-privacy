@@ -179,7 +179,11 @@
       let label = start.toLocaleString(undefined, opts);
       if (endsAt) {
         const end = new Date(endsAt);
-        const endOpts = { hour: 'numeric', minute: '2-digit' };
+        // An end on another day carries its date (27 Nov: a Fri–Sat event read as Fri 6–7 PM).
+        const dayOpts = { year: 'numeric', month: 'numeric', day: 'numeric' };
+        if (timezone) dayOpts.timeZone = timezone;
+        const sameDay = start.toLocaleDateString('en-CA', dayOpts) === end.toLocaleDateString('en-CA', dayOpts);
+        const endOpts = sameDay ? { hour: 'numeric', minute: '2-digit' } : { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' };
         if (timezone) endOpts.timeZone = timezone;
         label += ' – ' + end.toLocaleString(undefined, endOpts);
       }
