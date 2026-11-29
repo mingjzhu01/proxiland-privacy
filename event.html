@@ -288,7 +288,10 @@
       }).catch(function () {});
 
       const deepLink = 'proxiland://event-join/' + encodeURIComponent(token);
-      const isEnded = event.status === 'ended';
+      // Past its end time counts as ended too (Ming, 29 Nov): nothing flips status when the end time
+      // passes, so an old invite still said "You're invited" with a Join button.
+      const isEnded = event.status === 'ended' || event.status === 'cancelled' ||
+        (!!event.ends_at && new Date(event.ends_at).getTime() < Date.now());
       const when = formatWhen(event.starts_at, event.ends_at, event.timezone);
 
       let html = '';
