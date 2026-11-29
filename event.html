@@ -29,6 +29,9 @@
     --live-chip-bg: #EDF2EE;
     --live-chip-text: #31563E;
     --error: #cc3333;
+    --brass-tint: #F3E6CC;
+    --ink-banner: #241C16;
+    --brand-text: #4A3B31;
   }
   * { box-sizing: border-box; }
   body {
@@ -130,6 +133,34 @@
   }
   .about h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin: 0 0 8px; }
   .about p { font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); margin: 0; }
+  /* Inside WeChat only (Ming, 29 Nov — mockup N6): WeChat blocks the app and App Store links, so
+     the page says how to open it in Safari, and the code gets a Copy button. */
+  .wechat-banner {
+    background: var(--brass-tint);
+    color: var(--ink-banner);
+    border-radius: 16px;
+    margin: 8px 12px 8px;
+    padding: 14px 16px;
+  }
+  .wechat-banner .title { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+  .wechat-banner p { font-size: 13.5px; line-height: 1.5; margin: 0; }
+  .code-row { position: relative; }
+  .copy-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--surface);
+    color: var(--brand-text);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .code-after { text-align: center; margin-top: 14px; }
   .state-message { text-align: center; padding: 60px 20px; }
   .state-message h1 { font-size: 22px; }
   .state-message p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
@@ -144,12 +175,20 @@
       --text-tertiary: #B3A896;
       --rule: #3A2F26;
       --rule-inner: #332A22;
+      --brass-tint: #3A2E1C;
+      --ink-banner: #F7F3EC;
+      --brand-text: #F7F3EC;
     }
     .cta { background: var(--brass); color: #241C16; }
   }
 </style>
 </head>
 <body>
+  <div class="wechat-banner" id="wechat-banner" hidden>
+    <p class="title">Open in Safari to join</p>
+    <p>Tap ··· at the top right, then “Open in Safari”</p>
+    <p lang="zh-CN">点击右上角「…」，选择「在 Safari 中打开」</p>
+  </div>
   <div class="header"><span class="wordmark">Proxiland</span></div>
   <div class="container" id="app">
     <div class="state-message"><p>Loading event…</p></div>
@@ -233,6 +272,8 @@
         return;
       }
 
+      const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
+
       // Dashboard funnel (Ming, 28 Nov): count the open, and whether it's inside WeChat. Not
       // awaited; a failure changes nothing on the page.
       fetch(SUPABASE_URL + '/rest/v1/rpc/log_invite_view', {
@@ -243,7 +284,7 @@
           apikey: SUPABASE_ANON_KEY,
           Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
         },
-        body: JSON.stringify({ p_token: token, p_in_wechat: /MicroMessenger/i.test(navigator.userAgent) }),
+        body: JSON.stringify({ p_token: token, p_in_wechat: inWeChat }),
       }).catch(function () {});
 
       const deepLink = 'proxiland://event-join/' + encodeURIComponent(token);
@@ -284,13 +325,16 @@
 
       if (!isEnded) {
         // One button (Ming, 23 Nov — mockup N1, screen 1): opens the app, or the App Store with
-        // the invite kept for after the download.
-        html += '<a class="cta" id="open-app" href="' + deepLink + '">Join with Proxiland</a>';
+        // the invite kept for after the download. Not inside WeChat, which blocks both (N6): the
+        // banner above says to open the page in Safari instead.
+        if (!inWeChat) html += '<a class="cta" id="open-app" href="' + deepLink + '">Join with Proxiland</a>';
         if (code) {
           html += '<div class="code-box">';
           html += '<p class="detail-label">Event code</p>';
-          html += '<p class="code">' + escapeHtml(code) + '</p>';
-          html += '</div>';
+          html += '<div class="code-row"><p class="code">' + escapeHtml(code) + '</p>';
+          if (inWeChat) html += '<button type="button" class="copy-btn" id="copy-code">Copy</button>';
+          html += '</div></div>';
+          if (inWeChat) html += '<p class="hint code-after">Or copy the code: in Proxiland, tap Join with code</p>';
         }
       }
 
@@ -300,6 +344,37 @@
       html += '</div>';
 
       render(html);
+      if (inWeChat && !isEnded) document.getElementById('wechat-banner').hidden = false;
+
+      const copyBtn = document.getElementById('copy-code');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const done = function () {
+            copyBtn.textContent = 'Copied';
+            setTimeout(function () { copyBtn.textContent = 'Copy'; }, 2000);
+          };
+          // Older WeChat builds have no clipboard API: fall back to copying a selected text box.
+          const fallback = function () {
+            const box = document.createElement('textarea');
+            box.value = code;
+            box.setAttribute('readonly', '');
+            box.style.position = 'fixed';
+            box.style.opacity = '0';
+            document.body.appendChild(box);
+            box.select();
+            box.setSelectionRange(0, code.length);
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(box);
+            if (ok) done();
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      }
 
       // No app yet? Tapping the button goes to the App Store instead (Ming, 19 Nov). Try the app;
       // if the page is still on screen a moment later, the app isn't installed. First the invite
