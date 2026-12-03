@@ -199,6 +199,8 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRoZnFtaG1hZWZlcWVxemt3cHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjUzMzksImV4cCI6MjA5OTk0MTMzOX0.tCKJFUg_BS2omGMlrBogVb6h0zdIIYh8e4oncLNV9dc';
 
     const APP_STORE_URL = 'https://apps.apple.com/app/id6792620813';
+    // The web version (Proxiland app, Expo web on EAS Hosting).
+    const WEB_APP_URL = 'https://proxiland.expo.app';
 
     function qs(name) {
       return new URLSearchParams(window.location.search).get(name);
@@ -327,17 +329,26 @@
       }
 
       if (!isEnded) {
-        // One button (Ming, 23 Nov — mockup N1, screen 1): opens the app, or the App Store with
-        // the invite kept for after the download. Not inside WeChat, which blocks both (N6): the
-        // banner above says to open the page in Safari instead.
-        if (!inWeChat) html += '<a class="cta" id="open-app" href="' + deepLink + '">Join with Proxiland</a>';
+        // Mockup N9 (Ming, 3 Dec): the web version at proxiland.expo.app. iPhone: the app first
+        // (or the App Store, invite kept for after the download — mockup N1), or stay in the
+        // browser. Android and laptops: the browser, there's no app to install. WeChat: the web
+        // version opens right inside WeChat (it blocks the app and App Store links — N6).
+        const isIPhone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const webJoin = WEB_APP_URL + '/event-join/' + encodeURIComponent(token);
+        if (inWeChat) {
+          html += '<a class="cta" href="' + webJoin + '">Join in WeChat</a>';
+        } else if (isIPhone) {
+          html += '<a class="cta" id="open-app" href="' + deepLink + '">Join with Proxiland</a>';
+          html += '<a class="cta secondary" href="' + webJoin + '">Continue in browser</a>';
+        } else {
+          html += '<a class="cta" href="' + webJoin + '">Join in your browser</a>';
+        }
         if (code) {
           html += '<div class="code-box">';
           html += '<p class="detail-label">Event code</p>';
           html += '<div class="code-row"><p class="code">' + escapeHtml(code) + '</p>';
           if (inWeChat) html += '<button type="button" class="copy-btn" id="copy-code">Copy</button>';
           html += '</div></div>';
-          if (inWeChat) html += '<p class="hint code-after">Or copy the code: in Proxiland, tap Join with code</p>';
         }
       }
 
@@ -347,7 +358,6 @@
       html += '</div>';
 
       render(html);
-      if (inWeChat && !isEnded) document.getElementById('wechat-banner').hidden = false;
 
       const copyBtn = document.getElementById('copy-code');
       if (copyBtn) {
