@@ -144,6 +144,13 @@
   }
   .wechat-banner .title { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
   .wechat-banner p { font-size: 13.5px; line-height: 1.5; margin: 0; }
+  /* Mockup N11 (Ming, 3 Dec): inside WeChat, "Open the Proxiland app" points to WeChat's own •••
+     menu, the only way out of WeChat to Safari (WeChat blocks links to apps and the App Store). */
+  .wx-guide { position: fixed; inset: 0; background: rgba(26, 20, 16, 0.92); z-index: 10; color: #fff; text-align: center; }
+  .wx-guide svg { position: absolute; top: 6px; right: 18px; }
+  .wx-guide .title { font-size: 21px; font-weight: 600; margin: 150px 24px 10px; }
+  .wx-guide .then { font-size: 16px; color: #F3E6CC; margin: 0 24px; line-height: 1.5; }
+  .wx-guide button { margin-top: 36px; background: none; color: #F8F4ED; border: 1.5px solid #F8F4ED; border-radius: 999px; padding: 11px 30px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .code-row { position: relative; }
   .copy-btn {
     position: absolute;
@@ -337,6 +344,7 @@
         const webJoin = WEB_APP_URL + '/event-join/' + encodeURIComponent(token);
         if (inWeChat) {
           html += '<a class="cta" href="' + webJoin + '">Join in WeChat</a>';
+          html += '<a class="cta secondary" id="wx-open-app" href="#">Open the Proxiland app</a>';
         } else if (isIPhone) {
           html += '<a class="cta" id="open-app" href="' + deepLink + '">Join with Proxiland</a>';
           html += '<a class="cta secondary" href="' + webJoin + '">Continue in browser</a>';
@@ -358,6 +366,26 @@
       html += '</div>';
 
       render(html);
+
+      const wxBtn = document.getElementById('wx-open-app');
+      if (wxBtn) {
+        // WeChat's menu says "Open in Safari" on iPhone and "Open in browser" on Android.
+        const iPhoneWx = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const item = iPhoneWx ? '在 Safari 中打开 (Open in Safari)' : '在浏览器打开 (Open in browser)';
+        wxBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          const guide = document.createElement('div');
+          guide.className = 'wx-guide';
+          guide.innerHTML =
+            '<svg width="70" height="110" viewBox="0 0 70 110" fill="none" stroke="#F3E6CC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M14 104 L52 10"/><path d="M36 20 L52 10 L56 28"/></svg>' +
+            '<p class="title">Tap ••• at the top right</p>' +
+            '<p class="then" lang="zh-CN">then ' + item + '</p>' +
+            '<button type="button">Got it</button>';
+          guide.addEventListener('click', function () { guide.remove(); });
+          document.body.appendChild(guide);
+        });
+      }
 
       const copyBtn = document.getElementById('copy-code');
       if (copyBtn) {
