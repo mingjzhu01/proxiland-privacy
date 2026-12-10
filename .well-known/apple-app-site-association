@@ -2,10 +2,21 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["FF9PQ8S43Q.com.mingjzhu.proxiland"],
+        "appIDs": [
+          "FF9PQ8S43Q.com.mingjzhu.proxiland"
+        ],
         "components": [
-          { "/": "/event", "comment": "Event invites (https://join.proxiland.app/event?t=...) open in the app when it's installed" },
-          { "/": "/event.html" }
+          {
+            "/": "/e/*",
+            "comment": "Short invite links (https://join.proxiland.app/e/<key>, 10 Dec) open in the app when it's installed"
+          },
+          {
+            "/": "/event",
+            "comment": "Event invites (https://join.proxiland.app/event?t=...) open in the app when it's installed"
+          },
+          {
+            "/": "/event.html"
+          }
         ]
       }
     ]

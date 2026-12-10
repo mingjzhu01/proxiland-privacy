@@ -251,7 +251,9 @@
 
     async function main() {
       const token = qs('t');
-      const code = qs('c');
+      // The short link (join.proxiland.app/e/<key>, 10 Dec) arrives here as ?t=<key> with no ?c=;
+      // its code comes back with the event below.
+      let code = qs('c');
       if (!token) {
         renderMessage("This link isn't valid", 'Ask the organiser for the invitation link again.');
         return;
@@ -280,6 +282,8 @@
         renderMessage("This event link isn't valid", 'It may have expired, or the event may not be public yet. Check with the organiser.');
         return;
       }
+
+      if (!code && event.code) code = event.code;
 
       const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
 
