@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Proxiland">
+<title>Proxiland home prototype</title>
+<link rel="apple-touch-icon" href="data:image/jpeg;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--dark:#544236;--cream:#F8F4ED;--ink:#241C16;--ink2:#6E5C4C;--card:#FFFDF9;--hair:#E4DBCC;--brass:#8A6A2F;--brassD:#5C4620;--brassChip:#F1E7D4;--brassChipT:#7A5C26;--sunk:#FCFAF6;--rule:#EFE7DA;--muted:#A2917F;--track:#ECE4D7;--live:#3F6B4F;--liveBg:#EDF2EE;--stage:#2A211B;--y:"Yeseva One",Georgia,serif;--s:"Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",sans-serif;--top:54px;--bot:30px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 700px at 30% 20%,#3a2e26,var(--stage));color:var(--cream);font:16px/1.5 var(--s);overflow:hidden}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:48px;padding:20px}
+.phoneWrap{flex:none;width:calc(413px*var(--k,1));height:calc(872px*var(--k,1))}
+.phone{width:413px;height:872px;border-radius:62px;background:#120e0b;padding:10px;transform:scale(var(--k,1));transform-origin:top left;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 2px #4a3c32}
+.screen{position:relative;width:393px;height:852px;border-radius:53px;overflow:hidden;background:var(--cream);color:var(--dark);font-family:var(--s)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:86}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 32px 0 44px;font-weight:600;font-size:16px;z-index:85;pointer-events:none;color:#111}.tellv~.sbar{}
+.homeInd{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(0,0,0,.35);z-index:80;pointer-events:none}
+/* phone mode: on a real phone, fill the screen */
+body.pm{overflow:hidden;background:var(--cream)}
+body.pm .stage{padding:0;display:block}
+body.pm .phoneWrap{width:100vw;height:100dvh}
+body.pm .phone{width:100%;height:100%;padding:0;border-radius:0;transform:none;box-shadow:none;background:var(--cream)}
+body.pm .screen{width:100%;height:100%;border-radius:0}
+body.pm .island,body.pm .sbar,body.pm .homeInd,body.pm .panel{display:none}
+body.pm{--top:calc(env(safe-area-inset-top,0px) + 4px);--bot:calc(env(safe-area-inset-bottom,0px) + 10px)}
+.view{position:absolute;inset:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scroll>*{flex-shrink:0}.scroll::-webkit-scrollbar{display:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.top{flex:none;padding:calc(var(--top) + 4px) 16px 12px;background:var(--cream)}
+.word{font-family:var(--y);font-size:27px;line-height:32px;text-align:center;color:var(--dark)}
+.seg{display:flex;background:var(--track);border-radius:12px;padding:3px;margin-top:12px}
+.seg button{flex:1;text-align:center;padding:9px 0;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--dark);box-shadow:0 1px 3px rgba(84,66,54,.18)}
+.lbl{font-weight:600;font-size:11px;letter-spacing:1.3px;color:var(--brassD);text-transform:uppercase}
+.goals{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-weight:600;font-size:12.5px;line-height:17px}
+.chip.b{background:var(--brassChip);color:var(--brassChipT)}
+.chip.n{background:#F2EDE4;color:var(--ink2)}
+.chip.d{background:var(--dark);color:var(--cream)}
+.chip.new{background:var(--liveBg);color:#31563E}
+.list{padding:4px 16px 18px;display:flex;flex-direction:column;gap:9px}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:16px}
+.prow{display:flex;gap:12px;padding:12px 13px;width:100%;align-items:flex-start}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:#E9DFCF;color:#4A3B31;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+.nmr{display:flex;align-items:baseline;gap:8px}
+.nm{font-weight:600;font-size:16px;color:var(--ink);flex:1}
+.where{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.where.ev{color:var(--live);font-weight:600}
+.role{font-size:13.5px;color:var(--ink2);line-height:18px}
+.bio{font-size:14.5px;line-height:19.5px;color:var(--dark);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rank{font-size:12px;color:var(--muted);font-weight:600;width:16px;flex:none;text-align:center;margin-top:13px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:#EAF1EA}100%{background:var(--card)}}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:10px 2px 0}
+.sh .t{font-weight:600;font-size:17px;color:var(--ink)}
+.sh .c{font-size:13px;color:var(--ink2)}
+.acts{display:flex;gap:9px;padding:2px 16px 4px}
+.act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:12px;font-weight:600;font-size:15px;color:var(--dark)}
+.act.p{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.erow{display:flex;gap:12px;padding:12px 13px;width:100%;align-items:center}
+.date{flex:none;width:48px;height:52px;border-radius:12px;background:var(--sunk);border:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.date b{font-size:19px;font-weight:600;color:var(--ink)}.date span{font-size:10.5px;font-weight:600;letter-spacing:1px;color:var(--brassD);margin-top:3px}
+.date.live{background:var(--liveBg);border-color:#D5E3D8}.date.live span{color:var(--live)}
+.en{font-weight:600;font-size:16px;color:var(--ink);line-height:20px}
+.em{font-size:13.5px;color:var(--ink2);line-height:18px;margin-top:2px}
+.jb{flex:none;margin-left:auto;border-radius:999px;padding:8px 15px;font-weight:600;font-size:13.5px;background:var(--dark);color:var(--cream)}
+.jb.done{background:transparent;color:var(--live);padding:8px 4px}
+.bottom{flex:none;padding:10px 16px var(--bot);background:var(--cream);border-top:1px solid var(--hair)}
+.tell{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--dark);color:var(--cream);border-radius:999px;padding:15px;font-weight:600;font-size:17px;letter-spacing:.2px;box-shadow:0 6px 18px rgba(84,66,54,.28)}
+.tell .mi{width:30px;height:30px;border-radius:50%;background:rgba(248,244,237,.16);display:flex;align-items:center;justify-content:center}
+.filter{display:flex;align-items:center;gap:8px;margin-top:8px}
+.filter .chip{padding:6px 8px 6px 12px}
+.filter .x{width:18px;height:18px;border-radius:50%;background:rgba(248,244,237,.25);display:inline-flex;align-items:center;justify-content:center}
+/* sheets */
+.scrim{position:absolute;inset:0;background:rgba(36,28,22,.38);z-index:70;display:flex;align-items:flex-end}.scrim.anim{animation:fade .2s}
+.sheet{width:100%;background:var(--cream);border-radius:22px 22px 0 0;padding:18px 20px var(--bot);max-height:88%;overflow-y:auto}.anim .sheet{animation:up .26s ease-out}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--hair);margin:0 auto 14px}
+.sht{display:flex;align-items:center;gap:10px}
+.sht .h{font-family:var(--y);font-size:24px;line-height:28px;color:var(--ink);flex:1}
+.xbtn{width:34px;height:34px;border-radius:50%;background:var(--track);display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.btnP{display:block;width:100%;background:var(--dark);color:var(--cream);border-radius:14px;padding:14px;font-weight:600;font-size:16px;text-align:center}
+.btnS{display:block;width:100%;background:var(--card);color:var(--dark);border:1px solid var(--hair);border-radius:14px;padding:13px;font-weight:600;font-size:15.5px;text-align:center}
+.why{background:var(--sunk);border:1px solid var(--rule);border-radius:14px;padding:11px 13px 7px;margin-top:14px}
+.wr{display:flex;gap:10px;font-size:15px;line-height:20px;padding:3px 0 5px;color:var(--dark)}
+.wr i{font-style:normal;color:var(--brassD);width:16px;flex:none}
+.input{width:100%;font:16px var(--s);color:var(--dark);background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:13px 14px}
+/* tell us */
+.tellv{position:absolute;inset:0;z-index:75;background:var(--cream);display:flex;flex-direction:column}.tellv.anim{animation:up .28s ease-out}
+.tellh{flex:none;display:flex;align-items:center;gap:10px;padding:calc(var(--top) + 6px) 16px 10px;border-bottom:1px solid var(--rule)}
+.tellh .h{flex:1;font-family:var(--y);font-size:24px;color:var(--ink)}
+.convo{flex:1;overflow-y:auto;padding:14px 16px 10px;display:flex;flex-direction:column;scrollbar-width:none}.convo::-webkit-scrollbar{display:none}
+.bub{max-width:84%;border-radius:20px;padding:11px 15px;font-size:16px;line-height:22px;margin:5px 0}
+.bub.p{background:var(--card);border:1px solid var(--hair);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.m{background:var(--dark);color:var(--cream);align-self:flex-end;border-bottom-right-radius:6px}
+.bub.ghost{opacity:.65}
+.acard{align-self:stretch;background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:14px;margin:6px 0 4px}
+.acard .lbl{margin-bottom:8px}
+.gl{display:flex;gap:9px;align-items:center;font-size:15.5px;padding:5px 0;color:var(--dark)}
+.gl i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--brassChip);color:var(--brassChipT);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.gl.nw i{background:var(--liveBg);color:var(--live)}
+.gl.nw{font-weight:600}
+.btns{display:flex;gap:8px;margin-top:12px}.btns>*{flex:1}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--rule);font-size:15px}.kv:first-of-type{border-top:0}
+.kv span{color:var(--ink2)}.kv b{font-weight:600;color:var(--ink);text-align:right}
+.sugg{margin-top:12px}
+.sugg .lbl{margin:10px 0 7px}
+.sg{display:flex;flex-wrap:wrap;gap:7px}
+.sg button{background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:8px 13px;font-size:14.5px;color:var(--dark);font-weight:600}
+.composer{flex:none;display:flex;gap:10px;align-items:center;padding:10px 16px var(--bot);border-top:1px solid var(--rule);background:var(--cream)}
+.composer .input{border-radius:999px;padding:12px 16px}
+.mic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--dark);color:var(--cream);display:flex;align-items:center;justify-content:center}
+.mic.rec{background:#8E3B2E;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(142,59,46,.35)}50%{box-shadow:0 0 0 10px rgba(142,59,46,0)}}
+.wave{display:inline-flex;gap:3px;align-items:center;height:18px;vertical-align:middle;margin-right:8px}
+.wave i{width:3px;height:5px;border-radius:2px;background:currentColor;animation:w 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+@keyframes w{0%,100%{height:5px}50%{height:16px}}
+.dots{display:inline-flex;gap:4px;padding:4px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:fade 1s infinite alternate}
+.dots i:nth-child(2){animation-delay:.3s}.dots i:nth-child(3){animation-delay:.6s}
+/* plain page (connections) */
+.ph{flex:none;display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 6px) 12px 10px}
+.ph .h{font-family:var(--y);font-size:26px;color:var(--ink)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.toast{position:absolute;left:50%;top:calc(var(--top) + 52px);transform:translateX(-50%);background:var(--ink);color:var(--cream);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;z-index:95;white-space:nowrap;animation:fade .2s;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+/* panel */
+.panel{width:340px;flex:none;max-height:calc(100% - 20px);overflow-y:auto}
+.panel h1{font-family:var(--y);font-weight:400;font-size:34px;line-height:1.05;margin:0 0 8px;color:var(--cream)}
+.panel p{margin:0 0 18px;color:#D8CBB8;font-size:15.5px}
+.grp{margin:0 0 16px}
+.grp h2{font-size:15px;font-weight:600;color:#E8C98A;margin:0 0 8px}
+.jump{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;border-radius:12px;color:var(--cream);font-size:15px;background:rgba(248,244,237,.06);margin-bottom:6px}
+.jump:hover{background:rgba(248,244,237,.12)}
+.jump b{font-weight:600;color:#E8C98A;width:18px;flex:none}
+.reset{margin-top:6px;color:#D8CBB8;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.note{font-size:13px;color:#B9A994;margin-top:14px}
+@media (max-width:820px){body:not(.pm){overflow:auto}body:not(.pm) .stage{flex-direction:column;height:auto;gap:24px;padding:16px}.panel{width:100%;max-width:440px;max-height:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phoneWrap" id="wrap"><div class="phone"><div class="screen" id="screen"></div></div></div>
+  <aside class="panel" aria-label="What to try">
+    <h1>New home, prototype</h1>
+    <p>One home with two views, People and Events, and one button: <b>Tell us</b>. Tap anything on the phone, or jump to a moment.</p>
+    <div class="grp"><h2>Home</h2><div id="j1"></div></div>
+    <div class="grp"><h2>Tell us · about you</h2><div id="j2"></div></div>
+    <div class="grp"><h2>Tell us · do something</h2><div id="j3"></div></div>
+    <button class="reset" id="reset">Start over</button>
+    <div class="note">Sample people and events. On an iPhone, open this link in Safari for the full-screen version.</div>
+  </aside>
+</div>
+<script>
+{
+const $=(s)=>document.querySelector(s);
+const esc=(t)=>String(t??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={
+ mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>',
+ stop:'<svg width="18" height="18" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
+ close:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ x:'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ send:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+ plus:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ hash:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4.5 9h16M3.5 15h16"/></svg>',
+ check:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+const WAVE='<span class="wave"><i></i><i></i><i></i><i></i></span>';
+
+/* ---------- data ---------- */
+const GOALS0=[{k:'inv',t:'Seed investors in B2B AI'},{k:'cfo',t:'CFOs as design partners'}];
+const P=[
+ {id:'ar',n:'Alex Rivera',r:'Partner · Lattice Seed',b:'Leads seed rounds in B2B AI and fintech infrastructure. Former founder; likes meeting teams before they raise.',w:'ev',k:'inv',s:96,inv:1,why:[['⇄','Leads seed rounds in B2B AI — your first goal'],['↺','Wants founders selling to finance teams']]},
+ {id:'pn',n:'Priya Nair',r:'CFO · Brightline Health',b:'Runs a 40-person finance team and is looking for AI that shortens month-end close.',w:'ev',k:'cfo',s:93,why:[['⇄','Looking for AI tools for month-end close — a design partner'],['◎','Both Stanford GSB']]},
+ {id:'dw',n:'Dana Whitfield',r:'Principal · Foundry Road Ventures',b:'Building a thesis on AI agents for back-office work. Writes $250k–$1M seed cheques.',w:'ev',k:'inv',s:90,inv:1,why:[['⇄','Invests in AI for back-office teams']]},
+ {id:'jk',n:'Jordan Kim',r:'Angel investor · ex-Stripe',b:'Writes first cheques in payments and finance tooling. Happy to make CFO intros.',w:'~300 m',k:'inv',s:86,inv:1,why:[['⇄','Backs finance tooling at pre-seed and seed'],['↺','Can introduce you to CFOs']]},
+ {id:'mb',n:'Marcus Bell',r:'VP Finance · Northwind Logistics',b:'Evaluating automation for accounts payable and board reporting this quarter.',w:'~800 m',k:'cfo',s:82,why:[['⇄','Shopping for finance automation now']]},
+ {id:'ml',n:'Mei Lin',r:'Founder · Ledgerly',b:'Building payroll for remote teams. Glad to swap notes on selling to CFOs.',w:'ev',k:null,s:74,why:[['↺','Also sells to finance teams — compare notes']]},
+ {id:'sa',n:'Sofia Alvarez',r:'Controller · Pinecrest Retail',b:'In the middle of an ERP migration and open to piloting new close tools.',w:'~1 km',k:'cfo',s:71,why:[['⇄','Open to piloting close tools']]},
+ {id:'bo',n:'Ben Okafor',r:'Partner · Harbor Angels',b:'Angel group backing San Francisco pre-seed teams, mostly B2B software.',w:'~1.5 km',k:'inv',s:68,inv:1,why:[['⇄','Backs B2B software at pre-seed']]},
+ {id:'rp',n:'Raj Patel',r:'Investor · Coastline Capital',b:'Growth investor (Series B+), here to meet companies a year or two out.',w:'ev',k:'inv',s:58,inv:1,why:[['⇄','Invests later — useful for your next round']]},
+ {id:'hc',n:'Hannah Cho',r:'Product designer · Freelance',b:'Designs dashboards for fintech products. Taking on one new client in January.',w:'ev',k:null,s:52,why:[['↺','Designs fintech dashboards']]}
+];
+const ENG=[
+ {id:'lm',n:'Leo Martins',r:'Staff engineer · ex-Plaid',b:'Exploring founding-engineer roles at early AI startups in finance.',w:'ev',k:'eng',s:94,why:[['⇄','Wants a founding-engineer role — your new goal'],['↺','Built bank integrations at Plaid']]},
+ {id:'ak',n:'Aisha Khan',r:'ML engineer · Ramp',b:'Curious about joining a seed-stage team working on finance AI.',w:'~400 m',k:'eng',s:84,why:[['⇄','Open to joining a seed-stage team']]}
+];
+const EV_LIVE={id:'fin',t:'Founders & Investors Night',m:'Live now · The Pearl · 142 here',d:'NOW'};
+const EV_UP0=[{id:'afb',t:'AI x Finance Breakfast',m:'Thu 18 Dec · 8:00 AM · Going',d:['18','DEC']}];
+const EV_PUB=[
+ {id:'cth',t:'Climate Tech Happy Hour',m:'Tonight · 8:00 PM · ~600 m · 54 going',d:['12','DEC']},
+ {id:'wfl',t:'Women in Fintech Lunch',m:'Mon 15 Dec · 12:30 PM · ~1 km · 38 going',d:['15','DEC']},
+ {id:'spn',t:'B2B SaaS Pitch Night',m:'Wed 17 Dec · 6:30 PM · ~1.5 km · 120 going',d:['17','DEC']},
+ {id:'rc',t:'SF Founders Run Club',m:'Sat 20 Dec · 7:00 AM · ~2 km · 25 going',d:['20','DEC']}
+];
+const CONN=[['DO','Daniel Osei','Met at Founders & Investors Night'],['NF','Nora Fitzgerald','Met at AI x Finance Breakfast'],['TW','Tom Whitaker','Met at SaaStr Founders Dinner'],['LR','Lena Ruiz','Met at Stanford GSB Alumni Mixer']];
+
+let S;
+function fresh(){return {tab:'people',goals:GOALS0.slice(),eng:false,filter:null,joined:{},upcoming:EV_UP0.slice(),bio:'Co-founder of Tallyfox. We build AI that closes the books for finance teams in days, not weeks.',page:null,sheet:null,tell:null,flash:null,toast:null}}
+S=fresh();
+let animSheet=false, animTell=false;
+
+/* ---------- render ---------- */
+const scr=$('#screen');
+function render(){
+ const keep={};scr.querySelectorAll('.scroll,.convo').forEach(e=>{if(e.id)keep[e.id]=e.scrollTop});
+ const inVal=scr.querySelector('#tin')?.value||'';
+ let h='<div class="island"></div><div class="sbar"><span>7:42</span><span>●●●● 5G ▮</span></div><div class="homeInd"></div>';
+ h+=S.page==='conn'?connPage():home();
+ if(S.sheet)h+=`<div class="scrim${animSheet?' anim':''}" data-a="closeSheet"><div class="sheet" data-stop>${sheet()}</div></div>`;
+ if(S.tell)h+=tellView();
+ if(S.toast)h+=`<div class="toast">${esc(S.toast)}</div>`;
+ scr.innerHTML=h;animSheet=false;animTell=false;
+ Object.entries(keep).forEach(([id,v])=>{const e=scr.querySelector('#'+id);if(e)e.scrollTop=v});
+ const ti=scr.querySelector('#tin');if(ti&&inVal)ti.value=inVal;
+ const cv=scr.querySelector('#convo');if(cv&&S.tell&&S.tell.stick)cv.scrollTop=cv.scrollHeight;
+}
+function people(){
+ let L=P.concat(S.eng?ENG:[]);
+ if(S.filter==='inv')L=L.filter(p=>p.inv&&p.w==='ev');
+ return L.slice().sort((a,b)=>b.s-a.s);
+}
+function home(){
+ let top=`<div class="top"><div class="word">Proxiland</div>
+  <div class="seg" role="tablist"><button class="${S.tab==='people'?'on':''}" data-a="tab:people">People</button><button class="${S.tab==='events'?'on':''}" data-a="tab:events">Events</button></div>`;
+ if(S.tab==='people'){
+  if(S.filter)top+=`<div class="filter"><span class="chip d">Investors · at Founders &amp; Investors Night<button class="x" data-a="clearFilter" aria-label="Clear filter">${ic.x}</button></span></div>`;
+  else top+=`<div style="margin-top:12px"><div class="lbl">Ranked for your goals</div><div class="goals">${S.goals.map(g=>`<span class="chip ${g.k==='eng'&&S.flash==='eng'?'new':'b'}">${esc(g.t)}</span>`).join('')}</div></div>`;
+ }
+ top+='</div>';
+ let body='';
+ if(S.tab==='people'){
+  body=`<div class="scroll" id="sp"><div class="list">${people().map((p,i)=>`
+   <div class="card${S.flash==='eng'&&p.k==='eng'?' flash':''}"><button class="prow" data-a="person:${p.id}">
+    <div class="av">${p.n.split(' ').map(x=>x[0]).join('')}</div>
+    <div style="flex:1"><div class="nmr"><span class="nm">${esc(p.n)}</span><span class="where${p.w==='ev'?' ev':''}">${p.w==='ev'?'● At your event':esc(p.w)}</span></div>
+     <div class="role">${esc(p.r)}</div><div class="bio">${esc(p.b)}</div></div></button></div>`).join('')}</div></div>`;
+ }else{
+  const pub=EV_PUB.filter(e=>!S.joined[e.id]);
+  const up=S.upcoming.concat(EV_PUB.filter(e=>S.joined[e.id]).map(e=>({...e,m:e.m.replace(/ · \d+ going/,'')+' · Going'})));
+  const row=(e,kind)=>`<div class="card"><div class="erow">
+    <button style="display:flex;gap:12px;align-items:center;flex:1" data-a="event:${e.id}">
+     <div class="date${kind==='live'?' live':''}">${kind==='live'?'<span style="margin:0;font-size:11px">LIVE</span>':`<b>${e.d[0]}</b><span>${e.d[1]}</span>`}</div>
+     <div style="flex:1"><div class="en">${esc(e.t)}</div><div class="em">${esc(e.m)}</div></div></button>
+    ${kind==='pub'?`<button class="jb" data-a="join:${e.id}">Join</button>`:''}</div></div>`;
+  body=`<div class="acts"><button class="act" data-a="code">${ic.hash}Join with code</button><button class="act p" data-a="create">${ic.plus}Create event</button></div>
+  <div class="scroll" id="se"><div class="list">
+   <div class="sh"><span class="t">Happening now</span></div>${row(EV_LIVE,'live')}
+   <div class="sh"><span class="t">Your upcoming events</span><span class="c">${up.length}</span></div>${up.map(e=>row(e,'up')).join('')}
+   <div class="sh"><span class="t">Public events nearby</span><span class="c">${pub.length}</span></div>${pub.map(e=>row(e,'pub')).join('')||'<div class="em" style="padding:4px 2px">You’ve joined them all.</div>'}
+  </div></div>`;
+ }
+ return `<div class="view">${top}${body}<div class="bottom"><button class="tell" data-a="tell"><span class="mi">${ic.mic}</span>Tell us</button></div></div>`;
+}
+function connPage(){
+ return `<div class="view"><div class="ph"><button data-a="home" aria-label="Back">${ic.back}</button><span class="h">Connections</span></div>
+ <div class="scroll" id="sc"><div class="list">${CONN.map(c=>`<div class="card"><button class="prow" data-a="toast:Chats open here, as in the app today"><div class="av">${c[0]}</div><div style="flex:1"><div class="nm">${c[1]}</div><div class="role">${c[2]}</div></div></button></div>`).join('')}</div></div>
+ <div class="bottom"><button class="tell" data-a="tell"><span class="mi">${ic.mic}</span>Tell us</button></div></div>`;
+}
+function sheet(){
+ const s=S.sheet;
+ if(s.t==='person'){const p=P.concat(ENG).find(x=>x.id===s.id);const sent=s.sent;
+  return `<div class="grab"></div><div class="sht"><div class="av" style="width:56px;height:56px;font-size:20px">${p.n.split(' ').map(x=>x[0]).join('')}</div><div style="flex:1"><div class="h" style="font-family:var(--y);font-size:23px;line-height:27px;color:var(--ink)">${esc(p.n)}</div><div class="role">${esc(p.r)}</div></div><button class="xbtn" data-a="closeSheet" aria-label="Close">${ic.close}</button></div>
+  <div style="margin-top:10px"><span class="chip ${p.w==='ev'?'new':'n'}">${p.w==='ev'?'At Founders & Investors Night':esc(p.w)+' away'}</span></div>
+  <p style="font-size:16px;line-height:23px;margin:12px 0 0;color:var(--dark)">${esc(p.b)}</p>
+  <div class="why"><div class="lbl" style="margin-bottom:4px">Why you two</div>${p.why.map(w=>`<div class="wr"><i>${w[0]}</i>${esc(w[1])}</div>`).join('')}</div>
+  <div style="margin-top:16px">${sent?'<div class="btnS" style="color:var(--live)">Request sent</div>':`<button class="btnP" data-a="connect">Connect</button>`}</div>`;}
+ if(s.t==='event'){const e=s.id==='fin'?EV_LIVE:S.upcoming.concat(EV_PUB).find(x=>x.id===s.id);const pub=EV_PUB.some(x=>x.id===e.id)&&!S.joined[e.id];
+  return `<div class="grab"></div><div class="sht"><div class="h">${esc(e.t)}</div><button class="xbtn" data-a="closeSheet" aria-label="Close">${ic.close}</button></div>
+  <div class="em" style="font-size:15px;margin-top:6px">${esc(e.m)}</div>
+  <p style="font-size:15.5px;line-height:22px;color:var(--dark);margin:12px 0 16px">${e.id==='fin'?'You’re checked in. Your best matches and everyone here are inside.':'Public event. Join to see who’s going and get your best matches before you arrive.'}</p>
+  ${pub?`<button class="btnP" data-a="join:${e.id}">Join event</button>`:`<button class="btnP" data-a="toast:The event room opens here, as in the app today">Open event</button>`}`;}
+ if(s.t==='code')return `<div class="grab"></div><div class="sht"><div class="h">Join with code</div><button class="xbtn" data-a="closeSheet" aria-label="Close">${ic.close}</button></div>
+  <input class="input" id="code" placeholder="6-letter event code" maxlength="6" style="margin:16px 0 12px;text-transform:uppercase;letter-spacing:3px;font-weight:600" autocomplete="off"><button class="btnP" data-a="joinCode">Join</button>`;
+ if(s.t==='create')return `<div class="grab"></div><div class="sht"><div class="h">Create an event</div><button class="xbtn" data-a="closeSheet" aria-label="Close">${ic.close}</button></div>
+  <div style="display:flex;flex-direction:column;gap:9px;margin-top:16px"><button class="btnP" data-a="createTalk">${ic.mic.replace('width="20" height="20"','width="17" height="17" style="vertical-align:-3px;margin-right:6px"')}Tell Proxiland about it</button>
+  <button class="btnS" data-a="toast:The event form opens here, as in the app today">Fill in the form</button><button class="btnS" data-a="toast:Paste a Luma link to import, as in the app today">Import from Luma</button></div>`;
+ return '';
+}
+function tellView(){
+ const T=S.tell;
+ let c=T.msgs.map(m=>{
+  if(m.who==='me')return `<div class="bub m${m.ghost?' ghost':''}">${m.live?WAVE:''}${esc(m.text)||'Listening…'}</div>`;
+  if(m.who==='p')return `<div class="bub p">${m.dots?'<span class="dots"><i></i><i></i><i></i></span>':esc(m.text)}</div>`;
+  if(m.who==='card')return acard(m);
+  return '';}).join('');
+ if(T.showSugg)c+=`<div class="sugg"><div class="lbl">About you</div><div class="sg">
+   <button data-a="run:goal">I’m also hiring a founding engineer</button><button data-a="run:bio">Update my bio</button></div>
+   <div class="lbl">Do something</div><div class="sg">
+   <button data-a="run:event">Create a founders dinner</button><button data-a="run:filter">Show investors at this event</button><button data-a="run:conn">Open my connections</button></div></div>`;
+ const rec=T.rec;
+ return `<div class="tellv${animTell?' anim':''}"><div class="tellh"><span class="h">Tell us</span><button class="xbtn" data-a="closeTell" aria-label="Close">${ic.close}</button></div>
+  <div class="convo" id="convo">${c}</div>
+  <div class="composer"><input class="input" id="tin" placeholder="Type, or tap the mic" autocomplete="off" enterkeyhint="send">
+  <button class="mic${rec?' rec':''}" data-a="${rec?'stopRec':'mic'}" aria-label="${rec?'Stop':'Speak'}">${rec?ic.stop:ic.mic}</button></div></div>`;
+}
+function acard(m){
+ if(m.kind==='goal'){const done=m.done;
+  return `<div class="acard"><div class="lbl">Your goals</div>${GOALS0.map(g=>`<div class="gl"><i>✓</i>${esc(g.t)}</div>`).join('')}<div class="gl nw"><i>+</i>A founding engineer</div>
+  ${done?`<div class="chip new" style="margin-top:10px">${ic.check} Saved</div>`:`<div class="btns"><button class="btnS" data-a="later">Not now</button><button class="btnP" data-a="saveGoal">Save</button></div>`}</div>`;}
+ if(m.kind==='bio'){return `<div class="acard"><div class="lbl">Your new bio</div><div style="font-size:15.5px;line-height:22px;color:var(--dark)">Co-founder of Tallyfox. We build AI that closes the books for finance teams in days, not weeks. Just signed our first two paying pilots; now raising a seed round.</div>
+  ${m.done?`<div class="chip new" style="margin-top:10px">${ic.check} Updated</div>`:`<div class="btns"><button class="btnS" data-a="later">Keep the old one</button><button class="btnP" data-a="saveBio">Use this</button></div>`}</div>`;}
+ if(m.kind==='event'){return `<div class="acard"><div class="lbl">Draft event</div>
+  <div class="kv"><span>Name</span><b>Founders Dinner</b></div><div class="kv"><span>When</span><b>Thu 18 Dec · 7:00 PM</b></div><div class="kv"><span>Guests</span><b>Up to 12</b></div><div class="kv"><span>Type</span><b>Networking · invite only</b></div><div class="kv"><span>Where</span><b>Tallyfox office, SoMa</b></div>
+  ${m.done?`<div class="chip new" style="margin-top:10px">${ic.check} Created</div>`:`<div class="btns"><button class="btnS" data-a="change">Change something</button><button class="btnP" data-a="saveEvent">Create event</button></div>`}</div>`;}
+ if(m.kind==='filter'){return `<div class="acard" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:15.5px;color:var(--dark)"><b style="font-weight:600">3 investors</b> at Founders &amp; Investors Night, best fit first</div><button class="jb" data-a="doFilter">Show</button></div></div>`;}
+ if(m.kind==='conn'){return `<div class="acard" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;font-size:15.5px;color:var(--dark)"><b style="font-weight:600">4 connections</b></div><button class="jb" data-a="doConn">Open</button></div></div>`;}
+ return '';
+}
+
+/* ---------- scripted conversations ---------- */
+const SCR={
+ goal:{said:'I’m also hiring a founding engineer now, ideally someone who’s built bank integrations.',reply:'Got it. I’ll add that to what you’re looking for, and look for engineers nearby.',card:'goal'},
+ bio:{said:'Update my bio. We just signed our first two paying pilots and we’re raising a seed round.',reply:'Here’s your updated bio:',card:'bio'},
+ event:{said:'Help me create a dinner for 12 founders next Thursday at 7, at our office.',reply:'Here’s a draft. Anything to change?',card:'event'},
+ filter:{said:'Show me only the investors at this event.',reply:'Here they are.',card:'filter'},
+ conn:{said:'Open my connections.',reply:'Sure.',card:'conn'}
+};
+let timers=[];
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function later(ms,f){timers.push(setTimeout(f,ms))}
+function openTell(){S.tell={msgs:[{who:'p',text:'Hi Sam. What’s new with you, or what can I do for you?'}],showSugg:true,stick:true,rec:false};animTell=true;S.sheet=null;render()}
+function play(key,spoken){
+ const sc=SCR[key];const T=S.tell;T.showSugg=false;T.stick=true;
+ const said=spoken??sc.said;
+ const me={who:'me',text:'',live:true};T.msgs.push(me);render();
+ const finish=()=>{me.live=false;me.text=said;const d={who:'p',dots:true};T.msgs.push(d);render();
+  later(850,()=>{d.dots=false;d.text=sc.reply;T.msgs.push({who:'card',kind:sc.card});render()})};
+ if(spoken!=null){finish();return}
+ let i=0;const step=()=>{i=Math.min(said.length,i+3);me.text=said.slice(0,i);render();if(i<said.length)later(45,step);else later(350,finish)};later(500,step);
+}
+function route(text){
+ const t=text.toLowerCase();
+ if(/hir|engineer|cto|developer/.test(t))return 'goal';
+ if(/bio|about me|pilot|raising/.test(t))return 'bio';
+ if(/event|dinner|create|host|meetup/.test(t))return 'event';
+ if(/investor|filter|only|vc/.test(t))return 'filter';
+ if(/connection|message|chat|inbox/.test(t))return 'conn';
+ return null;
+}
+function handleText(text){
+ const T=S.tell;const k=route(text);
+ if(!k){T.showSugg=false;T.msgs.push({who:'me',text});const d={who:'p',dots:true};T.msgs.push(d);render();
+  later(700,()=>{d.dots=false;d.text='In this prototype I can do a few things. Try one of these:';T.showSugg=true;render()});return}
+ play(k,text);
+}
+/* real speech where the browser supports it (Safari, Chrome); otherwise a scripted example */
+let rec=null;
+function startMic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const T=S.tell;
+ if(!SR){play('goal');return}
+ try{rec=new SR()}catch(e){play('goal');return}
+ rec.lang='en-US';rec.interimResults=true;rec.continuous=true;
+ const me={who:'me',text:'',live:true};T.msgs.push(me);T.showSugg=false;T.rec=true;T.stick=true;render();
+ let finalTxt='',failed=false;
+ rec.onresult=(e)=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript+' ';else interim+=r[0].transcript}me.text=(finalTxt+interim).trim();render()};
+ rec.onerror=()=>{failed=true};
+ rec.onend=()=>{T.rec=false;rec=null;const said=me.text.trim();T.msgs.pop();
+  if(!said){if(failed){render();play('goal')}else{T.showSugg=true;render()}return}
+  handleText(said)};
+ try{rec.start()}catch(e){T.msgs.pop();T.rec=false;play('goal')}
+}
+
+/* ---------- actions ---------- */
+function toast(t){S.toast=t;render();clearTimeout(toast.h);toast.h=setTimeout(()=>{S.toast=null;render()},2200)}
+function act(a,el){
+ const [k,v]=a.split(/:(.*)/s);
+ switch(k){
+  case 'tab':S.tab=v;S.page=null;break;
+  case 'person':S.sheet={t:'person',id:v};animSheet=true;break;
+  case 'event':S.sheet={t:'event',id:v};animSheet=true;break;
+  case 'closeSheet':S.sheet=null;break;
+  case 'connect':S.sheet.sent=true;render();return toast('Request sent');
+  case 'join':S.joined[v]=true;S.sheet=null;render();return toast('You’re in. It’s now in your upcoming events.');
+  case 'code':S.sheet={t:'code'};animSheet=true;render();setTimeout(()=>scr.querySelector('#code')?.focus(),50);return;
+  case 'joinCode':{const c=(scr.querySelector('#code')?.value||'').trim();if(c.length<4)return toast('Enter the event code');S.sheet=null;S.joined.wfl=true;render();return toast('Joined Women in Fintech Lunch');}
+  case 'create':S.sheet={t:'create'};animSheet=true;break;
+  case 'createTalk':openTell();later(300,()=>play('event'));return;
+  case 'tell':openTell();return;
+  case 'closeTell':clearT();if(rec)try{rec.abort()}catch(e){};S.tell=null;break;
+  case 'run':play(v);return;
+  case 'mic':startMic();return;
+  case 'stopRec':if(rec)rec.stop();return;
+  case 'later':S.tell.msgs.push({who:'p',text:'No problem. Anything else?'});S.tell.showSugg=true;break;
+  case 'change':S.tell.msgs.push({who:'p',text:'Sure, tell me what to change (the time, the place, who to invite…).'});break;
+  case 'saveGoal':{const c=S.tell.msgs.findLast(m=>m.kind==='goal');c.done=true;render();
+   later(600,()=>{S.goals=GOALS0.concat([{k:'eng',t:'A founding engineer'}]);S.eng=true;S.flash='eng';S.tell=null;S.tab='people';S.page=null;S.filter=null;render();
+    const sp=scr.querySelector('#sp');if(sp)sp.scrollTop=0;toast('Goals updated · 2 engineers nearby');later(2600,()=>{S.flash=null;render()})});return;}
+  case 'saveBio':{S.tell.msgs.findLast(m=>m.kind==='bio').done=true;render();later(600,()=>{S.tell=null;render();toast('Bio updated')});return;}
+  case 'saveEvent':{S.tell.msgs.findLast(m=>m.kind==='event').done=true;render();
+   later(600,()=>{if(!S.upcoming.some(e=>e.id==='fd'))S.upcoming=[{id:'fd',t:'Founders Dinner',m:'Thu 18 Dec · 7:00 PM · Hosting',d:['18','DEC']}].concat(S.upcoming);S.tell=null;S.tab='events';S.page=null;render();toast('Event created · invite link ready')});return;}
+  case 'doFilter':S.filter='inv';S.tell=null;S.tab='people';S.page=null;break;
+  case 'clearFilter':S.filter=null;break;
+  case 'doConn':S.tell=null;S.page='conn';break;
+  case 'home':S.page=null;break;
+  case 'toast':return toast(v);
+ }
+ render();
+}
+scr.addEventListener('click',(e)=>{
+ const el=e.target.closest('[data-a]');
+ if(!el)return;
+ if(el.classList.contains('scrim')&&e.target.closest('[data-stop]'))return;
+ act(el.dataset.a,el);
+});
+scr.addEventListener('keydown',(e)=>{
+ if(e.key!=='Enter')return;
+ if(e.target.id==='tin'){const t=e.target.value.trim();if(!t)return;e.target.value='';handleText(t)}
+ if(e.target.id==='code')act('joinCode');
+});
+
+/* ---------- panel ---------- */
+const J1=[['People view',()=>{reset();}],['Events view',()=>{reset();S.tab='events';render()}]];
+const J2=[['Add a new goal (re-ranks People)',()=>{reset();openTell();later(250,()=>play('goal'))}],['Update your bio',()=>{reset();openTell();later(250,()=>play('bio'))}]];
+const J3=[['Create an event by talking',()=>{reset();openTell();later(250,()=>play('event'))}],['Filter people at this event',()=>{reset();openTell();later(250,()=>play('filter'))}],['Open connections',()=>{reset();openTell();later(250,()=>play('conn'))}]];
+function reset(){clearT();if(rec)try{rec.abort()}catch(e){};S=fresh();render()}
+[['#j1',J1],['#j2',J2],['#j3',J3]].forEach(([sel,arr])=>{const box=$(sel);arr.forEach(([t,f],i)=>{const b=document.createElement('button');b.className='jump';b.innerHTML=`<b>${i+1}</b>`;b.appendChild(document.createTextNode(t));b.onclick=f;box.appendChild(b)})});
+$('#reset').onclick=reset;
+
+/* ---------- sizing ---------- */
+function fit(){
+ const w=window.innerWidth,h=window.innerHeight;
+ const phone=w<=500&&matchMedia('(pointer:coarse)').matches||/[?&]phone\b/.test(location.search);
+ document.body.classList.toggle('pm',phone);
+ let k=w<=820?Math.min(1,(w-32)/413):Math.min(1,(h-40)/872,(w-430)/413);k=Math.max(.5,k);
+ document.documentElement.style.setProperty('--k',k.toFixed(3));
+}
+new ResizeObserver(fit).observe(document.body);fit();
+render();
+}
+</script>
+</body>
+</html>
